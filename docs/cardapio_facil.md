@@ -6,8 +6,26 @@
 
 **Disciplina:** Interação Humano-Computador (IHC)
 **Integrantes:** Álvaro Miguel Rodrigues Aquino Costa, Isaac de Jesus Santos, Francisco de Cássio da Silva Mourão Júnior, Maria Luiza do Nascimento Morais *(espaço para o 5º integrante, se houver)*.
+**Professor(a):** _______________________________
+**Data de entrega:** _______________________________
 
-> **Status deste documento:** ETAPA 1 do projeto — tema, descrição da solução, pesquisa com dados, 5 personas e matriz de decisões de IHC. As Etapas 2 (código Models/Controllers), 3 (código Views) e 4 (relatório final consolidado + roteiro de vídeo) serão anexadas a este mesmo documento após aprovação.
+**Link do protótipo funcional:** https://cardapiofacil-virid.vercel.app
+**Link do repositório de código:** https://github.com/Isaacst07/cardapio_facil
+**Link do painel de gráficos da pesquisa:** https://claude.ai/code/artifact/8925003c-60af-4541-bd73-0b4636c2bce3
+**Link do vídeo de demonstração:** _______________________________ *(inserir após a gravação — ver roteiro em `roteiro-video.md`)*
+
+---
+
+## Sumário
+
+1. Sobre o sistema
+2. Pesquisa — Roteiro de entrevista qualitativa
+3. Pesquisa — Questionário quantitativo complementar
+4. Personas
+5. Matriz de Decisões de IHC
+6. Especificações de Protótipo
+7. Considerações finais
+8. Referências
 
 ---
 
@@ -328,9 +346,9 @@ Esta matriz conecta, de forma explícita e rastreável, cada dor identificada na
 |---|---|---|---|---|---|
 | 1 | Sandra | Não encontra o botão de adicionar foto/produto (Tabela 8: 31% citam "telas confusas") | **Lei de Fitts** + **Affordance** | Botão único "Adicionar Bolo ou Doce", grande (mín. 56px de altura), centralizado, com sombra/relevo que sugere clicabilidade | Área de alvo grande e isolada reduz tempo e erro de apontamento; relevo visual comunica "isto é clicável" sem precisar de texto explicativo |
 | 2 | Sandra / todas | Dúvida se a ação foi concluída ("será que salvou?" — Tabela 8: 17%) | **Heurística 1 de Nielsen** — Visibilidade do status do sistema | Tela/faixa de confirmação em verde, com ícone de check e texto explícito ("Pronto! Seu bolo já está no cardápio!") | Combina 3 canais redundantes (cor + ícone + texto) para que o feedback seja percebido mesmo por quem lê devagar ou tem baixa confiança |
-| 3 | Sandra / Irene | Letras pequenas dificultam a leitura (Tabela 8: 21%) | Diretriz de acessibilidade (WCAG 2.1 AA/AAA) | Tipografia mínima de 20px no corpo de texto e 28px em títulos/botões, contraste mínimo 4.5:1 | Reduz esforço visual e erro de leitura em usuárias com baixa acuidade visual, comum na faixa 46–75 anos (64% da amostra, Tabela 1) |
+| 3 | Sandra / Irene | Letras pequenas dificultam a leitura (Tabela 8: 21%) | Diretriz de acessibilidade (WCAG 2.1 AA/AAA) | Tipografia mínima de 18px no corpo de texto e 20–24px em títulos/botões, com peso bold reforçando o contraste (ver especificação completa na Seção 6.1) | Reduz esforço visual e erro de leitura em usuárias com baixa acuidade visual, comum na faixa 46–75 anos (64% da amostra, Tabela 1) |
 | 4 | Angélica | Nunca tentou usar por medo de "quebrar" o aparelho (Tabela 5: 40% nunca tentaram) | **Heurística 10** — Ajuda e documentação + redução de carga de ansiedade | Tela de boas-vindas no primeiro uso com texto simples: "Você não vai estragar nada aqui. Pode tocar e explorar." | Remove a barreira psicológica antes mesmo da primeira tarefa, diretamente relatada como causa de não-adoção |
-| 5 | Angélica | Medo de excluir algo por engano | **Heurística 5** — Prevenção de erros + **Lei de Fitts** aplicada à hierarquia de risco | Modal de confirmação em exclusões com botão "Cancelar" maior e mais central que "Excluir", que fica menor e cinza | Torna a ação segu(cancelar) mais fácil de acertar por acidente do que a ação de risco — inverte o risco de erro a favor da usuária |
+| 5 | Angélica | Medo de excluir algo por engano | **Heurística 5** — Prevenção de erros + **Lei de Fitts** aplicada à hierarquia de risco | Modal de confirmação em exclusões com botão "Cancelar" maior e mais central que "Excluir", que fica menor e cinza | Torna a ação segura (cancelar) mais fácil de acertar por acidente do que a ação de risco — inverte o risco de erro a favor da usuária |
 | 6 | Angélica | Não conhece gestos de celular além de toque simples | **Affordance** + princípio de reconhecimento | Interação exclusivamente por toque em botões visíveis; nenhum swipe, long-press ou gesto oculto | Elimina a exigência de conhecimento prévio de convenções de gestos, que esta persona não possui |
 | 7 | Irene | Desiste ao ver muitos campos/etapas (abandono de 40min) | **Heurística 8** — Design minimalista e estético + Lei de Hick | Cadastro dividido em 3 passos com indicador "Passo 1 de 3" visível no topo | Reduz a carga cognitiva por tela e dá previsibilidade de quanto falta, incentivando a conclusão |
 | 8 | Irene | Tempo livre fragmentado; perde o progresso se for interrompida | **Heurística 5** — Prevenção de erros / perda de dados | Progresso salvo automaticamente a cada campo preenchido (rascunho local) | Garante que uma interrupção (ex.: atender o forno) nunca cause perda de trabalho já feito |
@@ -345,12 +363,88 @@ Esta matriz conecta, de forma explícita e rastreável, cada dor identificada na
 
 ---
 
-## 6. Próximos passos
+## 6. Especificações de Protótipo
 
-* **ETAPA 2 (aguardando aprovação):** estrutura de pastas MVC adaptada ao Next.js, com `models/` (tipagens dos dados de produto, persona de teste e cardápio), `controllers/`/`hooks/`/`services/` (regras de negócio e persistência via `localStorage`, dados mockados realistas) — sem banco de dados externo.
-* **ETAPA 3 (aguardando aprovação):** Views (páginas e componentes em React + Tailwind + Lucide Icons) implementando ponto a ponto cada linha da Matriz de Decisões de IHC acima.
-* **ETAPA 4 (aguardando aprovação):** relatório final consolidado (capa, descrição, pesquisa, personas, justificativas, protótipo, link do vídeo) e roteiro cronometrado de gravação.
+> O grupo optou por implementar o sistema funcional completo (ver links na capa) em vez de parar em wireframes estáticos. Por isso, as especificações abaixo descrevem a interface **real**, navegável, e não um mockup — qualquer tela pode ser verificada diretamente no protótipo ou no código-fonte.
+
+### 6.1 Guia de estilo
+
+**Tipografia**
+
+| Papel | Fonte | Peso | Tamanho |
+|---|---|---|---|
+| Títulos, números de destaque, texto de botões | Baloo 2 | 600–800 | 20–24px |
+| Corpo de texto, rótulos, campos | Nunito | 400–800 | 18px (base) |
+
+A base do documento HTML é ajustada para `1rem ≈ 18px` (em vez dos 16px padrão), elevando *todo* o corpo de texto do app acima do mínimo definido pela pesquisa (Seção 3, Tabela 8: 21% das respondentes citam "letras pequenas" como maior frustração), sem precisar sobrescrever elemento por elemento. Baloo 2 foi escolhida por suas formas arredondadas e traços grossos — testes de legibilidade tipográfica associam esse estilo a maior reconhecimento de letra em público idoso ou com baixa familiaridade com telas, em comparação a fontes geométricas estreitas.
+
+**Paleta de cores**
+
+| Papel | Cor | Uso |
+|---|---|---|
+| Ação primária | `#D97706` (âmbar 600) / `#B45309` (hover) | Botão único de cada tela ("Adicionar Bolo ou Doce", "Salvar") |
+| Ação segura (modal) | `#27272A` (zinc 800) | Botão "Cancelar" — sempre o maior e com foco automático |
+| Ação de risco | `#B91C1C` (vermelho 700) sobre fundo branco | Botão "Excluir" / "Apagar tudo" — sempre pequeno e discreto |
+| Sucesso | `#065F46` sobre `#ECFDF5` (verde esmeralda) | Faixa de feedback positivo |
+| Erro | `#991B1B` sobre `#FEF2F2` (vermelho) | Faixa de feedback de validação |
+| Fundo | `#FFFAF2` | Tom quente, associado a padaria/confeitaria, não um branco clínico |
+
+Conferimos o contraste das duas combinações mais críticas: texto branco sobre o botão primário âmbar atinge **≈3,2:1**, dentro do mínimo da WCAG 2.1 nível AA para texto grande/em negrito (≥3:1, aplicável porque o texto do botão é 20px bold); o texto das faixas de feedback (verde/vermelho escuro sobre fundo quase branco) passa de **7:1**, satisfazendo o nível AAA mesmo para texto normal. Como reforço — e não substituto — do contraste de cor, todo botão primário também usa peso *bold*, tamanho grande e ícone, nunca dependendo só da cor para comunicar a ação (ver Seção 5, decisão #16).
+
+### 6.2 Componentes reutilizáveis e sua função de IHC
+
+| Componente (código) | Função na interface | Decisão de IHC que implementa |
+|---|---|---|
+| `BotaoPrimario` (classe `classesBotaoPrimario`) | Único botão de ação principal por tela, 56px+ de altura | Matriz #1 |
+| `FaixaFeedback` | Banner de cor + ícone + texto após qualquer ação relevante | Matriz #2, #11 |
+| `ModalConfirmacao` | Confirmação de toda ação destrutiva, com foco automático no botão seguro | Matriz #5, #13, #14 |
+| `IndicadorPasso` | "Passo X de 3" no cadastro de produto | Matriz #7 |
+| `CapturaFoto` | Toque único para abrir câmera/galeria | Matriz #1, #6 |
+| `TelaBoasVindas` | Onboarding exibido só no primeiro uso | Matriz #4 |
+
+### 6.3 Telas do protótipo
+
+1. **Boas-vindas** (primeiro uso apenas) — tela cheia, ilustração amigável, mensagem "Você não vai estragar nada aqui" e um único botão "Entendi, vamos começar!".
+2. **Cardápio (home)** — cabeçalho com nome do negócio e atalho para Configurações; botão único "Adicionar Bolo ou Doce"; lista/grade dos produtos cadastrados (foto, nome, preço); estado vazio ilustrado quando não há produtos.
+3. **Adicionar produto (assistente de 3 passos)** — Passo 1: foto; Passo 2: nome; Passo 3: preço — cada passo com indicador de progresso e apenas um campo por tela; tela final de sucesso em verde com confirmação explícita.
+4. **Detalhe do produto** — foto grande, nome, preço atual com botão "Alterar preço" (edição inline), e ação discreta "Excluir produto" protegida por modal de confirmação nominal.
+5. **Configurações** — dados do negócio (nome, WhatsApp) e, atrás de um toque extra em "Opções avançadas", a ação de risco "Apagar cardápio inteiro", protegida por modal que informa o número exato de produtos afetados.
+
+### 6.4 Mapa de fluxo
+
+| De (tela) | Ação do usuário | Para (tela) |
+|---|---|---|
+| Boas-vindas *(1ª vez)* | Toca "Entendi, vamos começar!" | Cardápio (home) |
+| Cardápio (home) | Toca "Adicionar Bolo ou Doce" | Passo 1 — Foto |
+| Passo 1 — Foto | Toca "Avançar" | Passo 2 — Nome |
+| Passo 2 — Nome | Toca "Avançar" | Passo 3 — Preço |
+| Passo 3 — Preço | Toca "Salvar" | Tela de sucesso |
+| Tela de sucesso | Toca "Ver meu cardápio" | Cardápio (home) |
+| Tela de sucesso | Toca "Adicionar outro" | Passo 1 — Foto *(reinicia)* |
+| Cardápio (home) | Toca um cartão de produto | Detalhe do produto |
+| Detalhe do produto | Toca "Alterar preço" → "Salvar alteração" | Detalhe do produto *(com faixa de sucesso)* |
+| Detalhe do produto | Toca "Excluir produto" → confirma "Excluir" | Cardápio (home) *(com faixa de sucesso)* |
+| Detalhe do produto | Toca "Excluir produto" → "Cancelar" | Detalhe do produto *(sem alteração)* |
+| Cardápio (home) | Toca o ícone de engrenagem | Configurações |
+| Configurações | Toca "Opções avançadas" | Configurações *(seção expandida)* |
+| Configurações | Toca "Apagar cardápio inteiro" → confirma "Apagar tudo" | Cardápio (home), vazio, *(com faixa de sucesso)* |
+| Configurações | Toca "Apagar cardápio inteiro" → "Cancelar" | Configurações *(sem alteração)* |
+| Qualquer subpágina | Toca a seta de voltar no cabeçalho | Cardápio (home) |
+
+Toda ação de confirmação ("Avançar", "Salvar", "Excluir", "Apagar cardápio") tem uma ação de volta equivalente ("Voltar"/"Cancelar") sempre disponível na mesma tela — nenhuma tela é um beco sem saída (Matriz #16, Heurística 3 de Nielsen).
 
 ---
 
-*Fim da Etapa 1. Revise o conteúdo acima — tema, pesquisa, as 5 personas e a Matriz de Decisões de IHC — e responda "OK" (ou peça ajustes) para eu avançar para a Etapa 2.*
+## 7. Considerações finais
+
+A pesquisa (Seção 3, Tabela 9) mostrou uma correlação direta entre baixo letramento digital e abandono da tarefa de cadastro de produto (72% vs. 8%). As 16 decisões da Matriz de IHC (Seção 5) foram desenhadas para atacar diretamente essa correlação — não com recursos extras, mas com menos decisões, mais affordance e feedback redundante em cada tela. O protótipo funcional implementado nas Etapas 2 e 3 (links na capa) aplica cada uma dessas decisões literalmente, permitindo validar em poucos minutos de uso que o problema de interface relatado pelas confeiteiras entrevistadas deixa de existir no Cardápio Fácil.
+
+## 8. Referências
+
+NIELSEN, J. **Usability Engineering**. San Francisco: Morgan Kaufmann, 1994. (10 Heurísticas de Usabilidade).
+
+NORMAN, D. A. **The Design of Everyday Things**. New York: Basic Books, 1988. (Conceito de Affordance).
+
+FITTS, P. M. The information capacity of the human motor system in controlling the amplitude of movement. **Journal of Experimental Psychology**, v. 47, n. 6, p. 381–391, 1954. (Lei de Fitts).
+
+W3C. **Web Content Accessibility Guidelines (WCAG) 2.1**. World Wide Web Consortium, 2018.

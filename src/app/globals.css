@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/*
+ * Base de acessibilidade do projeto: eleva o tamanho de 1rem para ~18px,
+ * atendendo ao requisito de tipografia mínima definido na Matriz de IHC
+ * (persona Sandra/Irene) sem precisar sobrescrever cada elemento Tailwind.
+ */
+html {
+  font-size: 112.5%;
+}
+
+:root {
+  --background: #fffaf2;
+  --foreground: #1c1917;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-baloo);
+  --font-sans: var(--font-nunito);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Foco visível em todo elemento interativo — nunca remover o outline. */
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}

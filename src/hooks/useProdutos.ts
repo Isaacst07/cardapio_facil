@@ -6,8 +6,13 @@ import * as produtoService from "@/services/produtoService";
 
 type ResultadoAcao = { sucesso: true } | { sucesso: false; mensagem: string };
 
+// Referência estável: getServerSnapshot precisa sempre devolver o mesmo
+// array (useSyncExternalStore trata uma nova referência a cada chamada
+// como "mudou", o que gera um loop de re-render).
+const PRODUTOS_SNAPSHOT_VAZIO: Produto[] = [];
+
 function obterSnapshotServidor(): Produto[] {
-  return [];
+  return PRODUTOS_SNAPSHOT_VAZIO;
 }
 
 export function useProdutos() {

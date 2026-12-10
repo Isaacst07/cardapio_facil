@@ -16,6 +16,11 @@ function normalizarPreco(preco: number): number {
   return Math.round(preco * 100) / 100;
 }
 
+/** Aceita tanto "25,00" (formato brasileiro) quanto "25.00" digitados pela usuária. */
+export function converterPrecoParaNumero(preco: string): number {
+  return Number(preco.replace(",", "."));
+}
+
 export function listarProdutos(): Produto[] {
   const produtos = lerStorage<Produto[] | null>(CHAVE_PRODUTOS, null);
   if (produtos === null) {

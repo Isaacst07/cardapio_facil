@@ -9,7 +9,7 @@
 **Professor(a):** _______________________________
 **Data de entrega:** _______________________________
 
-**Link do protótipo funcional:** https://cardapiofacil-virid.vercel.app
+**Link do protótipo funcional:** _______________________________ *(atualizar com o link do deploy pessoal na Vercel)*
 **Link do repositório de código:** https://github.com/Isaacst07/cardapio_facil
 **Link do painel de gráficos da pesquisa:** https://claude.ai/code/artifact/8925003c-60af-4541-bd73-0b4636c2bce3
 **Link do vídeo de demonstração:** _______________________________ *(inserir após a gravação — ver roteiro em `roteiro-video.md`)*
@@ -124,6 +124,8 @@ Para validar estatisticamente os padrões observados nas 6 entrevistas em profun
 | Mais de 20 anos | 5 | 12% |
 | **Total** | **42** | **100%** |
 
+![Gráficos de faixa etária e tempo de atuação na confeitaria](imagens/graficos/02-perfil-demografico.png)
+
 ### Tabela 3 — Autoavaliação de familiaridade com celular/apps, escala 1–5 (n=42)
 📊 *Gráfico sugerido: barras verticais (histograma), com linha de corte visual entre "Baixo" (1–2), "Médio" (3) e "Alto" (4–5)*
 
@@ -137,6 +139,8 @@ Para validar estatisticamente os padrões observados nas 6 entrevistas em profun
 | **Total** | | **42** | **100%** |
 
 Agrupando em três faixas de letramento digital para as personas: **Baixo (1–2) = 18 respondentes (43%)**, **Médio (3) = 12 respondentes (29%)**, **Alto (4–5) = 12 respondentes (29%)**.
+
+![Gráfico de autoavaliação de letramento digital, agrupado em Baixo, Médio e Alto](imagens/graficos/03-letramento-digital.png)
 
 ### Tabela 4 — Canal de divulgação utilizado atualmente (n=42)
 📊 *Gráfico sugerido: barras horizontais*
@@ -158,6 +162,8 @@ Agrupando em três faixas de letramento digital para as personas: **Baixo (1–2
 | Tentou e desistiu | 14 | 33% |
 | Usa e gosta | 11 | 26% |
 | **Total** | **42** | **100%** |
+
+![Gráficos de canal de divulgação e experiência prévia com cardápio digital](imagens/graficos/04-comportamento-atual.png)
 
 ### Tabela 6 — Tempo considerado razoável para cadastrar 1 produto (n=42)
 📊 *Gráfico sugerido: barras verticais*
@@ -182,6 +188,8 @@ Agrupando em três faixas de letramento digital para as personas: **Baixo (1–2
 | Não, nunca | 11 | 26% |
 | **Total** | **42** | **100%** |
 
+![Gráficos de tempo razoável para cadastro e dependência de ajuda de familiares](imagens/graficos/05-expectativas-dependencia.png)
+
 ### Tabela 8 — Maior frustração relatada com aplicativos atuais (n=42)
 📊 *Gráfico sugerido: barras horizontais, ordenadas da maior para a menor*
 
@@ -194,6 +202,8 @@ Agrupando em três faixas de letramento digital para as personas: **Baixo (1–2
 | Falta de recursos avançados | 2 | 5% |
 | **Total** | **42** | **100%** |
 
+![Gráfico de frustração principal relatada com aplicativos atuais](imagens/graficos/06-frustracao-principal.png)
+
 ### Tabela 9 — Cruzamento: Letramento digital × Taxa de abandono no cadastro de produto (n=42)
 📊 *Gráfico sugerido: barras verticais agrupadas (comparando os 3 grupos) — este é o gráfico-chave que justifica as decisões de IHC do projeto*
 
@@ -204,6 +214,8 @@ Agrupando em três faixas de letramento digital para as personas: **Baixo (1–2
 | Alto (nota 4–5) | 12 | 1 | 8% |
 
 **Conclusão central da pesquisa:** existe uma correlação direta e forte entre baixo letramento digital e abandono da tarefa de cadastro (72% vs. 8%). Isso evidencia que o problema não é falta de interesse da usuária em vender mais — é a interface que falha com ela. Essa é a justificativa quantitativa central para todas as decisões de IHC detalhadas na Seção 5.
+
+![Gráfico-chave: letramento digital × taxa de abandono no cadastro, 72% vs. 8%](imagens/graficos/01-abandono-por-letramento.png)
 
 ---
 
@@ -405,10 +417,34 @@ Conferimos o contraste das duas combinações mais críticas: texto branco sobre
 ### 6.3 Telas do protótipo
 
 1. **Boas-vindas** (primeiro uso apenas) — tela cheia, ilustração amigável, mensagem "Você não vai estragar nada aqui" e um único botão "Entendi, vamos começar!".
+
+   ![Tela de boas-vindas, exibida apenas no primeiro acesso](imagens/telas/01-boas-vindas.png)
+
 2. **Cardápio (home)** — cabeçalho com nome do negócio e atalho para Configurações; botão único "Adicionar Bolo ou Doce"; lista/grade dos produtos cadastrados (foto, nome, preço); estado vazio ilustrado quando não há produtos.
+
+   ![Tela do cardápio (home) com a lista de produtos](imagens/telas/02-cardapio-home.png)
+
 3. **Adicionar produto (assistente de 3 passos)** — Passo 1: foto; Passo 2: nome; Passo 3: preço — cada passo com indicador de progresso e apenas um campo por tela; tela final de sucesso em verde com confirmação explícita.
+
+   ![Passo 1 do assistente: captura de foto, com a prévia já preenchida](imagens/telas/04-cadastro-passo1-foto-preenchida.png)
+   ![Passo 2 do assistente: nome do produto](imagens/telas/05-cadastro-passo2-nome.png)
+   ![Passo 3 do assistente: preço do produto](imagens/telas/06-cadastro-passo3-preco.png)
+   ![Tela de sucesso ao final do cadastro](imagens/telas/07-cadastro-sucesso.png)
+
 4. **Detalhe do produto** — foto grande, nome, preço atual com botão "Alterar preço" (edição inline), e ação discreta "Excluir produto" protegida por modal de confirmação nominal.
+
+   ![Tela de detalhe do produto](imagens/telas/09-detalhe-produto.png)
+   ![Edição de preço inline com feedback de sucesso e modal de confirmação de exclusão](imagens/telas/12-modal-excluir-produto.png)
+
 5. **Configurações** — dados do negócio (nome, WhatsApp) e, atrás de um toque extra em "Opções avançadas", a ação de risco "Apagar cardápio inteiro", protegida por modal que informa o número exato de produtos afetados.
+
+   ![Tela de configurações com a seção "Opções avançadas" e o modal de confirmação citando o número exato de produtos](imagens/telas/15-modal-apagar-cardapio.png)
+
+### 6.3.1 Responsividade (mobile e web)
+
+O protótipo foi construído mobile-first (telas de tarefa única — cadastro, detalhe, configurações — permanecem estreitas em qualquer resolução, priorizando leitura e precisão de toque), mas a tela de cardápio aproveita o espaço extra de tablets e desktops com uma grade responsiva de produtos (1 coluna no celular, 2 no tablet, 3 em telas largas):
+
+![Cardápio exibido em tela larga (desktop/web), com a grade de produtos em 3 colunas](imagens/telas/16-cardapio-home-desktop.png)
 
 ### 6.4 Mapa de fluxo
 

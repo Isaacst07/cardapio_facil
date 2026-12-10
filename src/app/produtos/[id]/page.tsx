@@ -12,6 +12,7 @@ import { FaixaFeedback } from "@/components/FaixaFeedback";
 import { CampoPreco } from "@/components/CampoPreco";
 import { ModalConfirmacao } from "@/components/ModalConfirmacao";
 import { classesBotaoPerigoDiscreto, classesBotaoPrimario, classesBotaoSecundario } from "@/components/estilos";
+import { converterPrecoParaNumero } from "@/services/produtoService";
 
 function formatarPreco(preco: number): string {
   return preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -54,12 +55,13 @@ export default function PaginaDetalheProduto({ params }: PageProps<"/produtos/[i
   };
 
   const handleSalvarPreco = () => {
-    const resultado = alterarPreco(produto.id, Number(novoPreco.replace(",", ".")));
+    const precoNumerico = converterPrecoParaNumero(novoPreco);
+    const resultado = alterarPreco(produto.id, precoNumerico);
     if (resultado.sucesso) {
       setEditandoPreco(false);
       setMensagemSucesso(
         `Alteração salva com sucesso! O novo preço (${formatarPreco(
-          Number(novoPreco.replace(",", ".")),
+          precoNumerico,
         )}) já está visível para seus clientes.`,
       );
     } else {

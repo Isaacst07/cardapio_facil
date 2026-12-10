@@ -13,6 +13,7 @@ import { CapturaFoto } from "@/components/CapturaFoto";
 import { CampoTexto } from "@/components/CampoTexto";
 import { CampoPreco } from "@/components/CampoPreco";
 import { classesBotaoPrimario, classesBotaoSecundario } from "@/components/estilos";
+import { converterPrecoParaNumero } from "@/services/produtoService";
 
 export default function PaginaNovoProduto() {
   const { rascunho, totalPassos, podeAvancar, definirFoto, definirNome, definirPreco, avancarPasso, voltarPasso, reiniciar } =
@@ -29,7 +30,7 @@ export default function PaginaNovoProduto() {
     const nomeDigitado = rascunho.nome.trim();
     const resultado = adicionarProduto({
       nome: nomeDigitado,
-      preco: Number(rascunho.preco.replace(",", ".")),
+      preco: converterPrecoParaNumero(rascunho.preco),
       fotoUrl: rascunho.fotoUrl ?? "",
     });
     setEnviando(false);

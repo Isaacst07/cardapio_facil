@@ -3,6 +3,7 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { PassoCadastro, RASCUNHO_VAZIO, RascunhoProduto } from "@/models/cadastroProduto";
 import * as rascunhoService from "@/services/rascunhoService";
+import { converterPrecoParaNumero } from "@/services/produtoService";
 
 const TOTAL_PASSOS = 3 as const;
 
@@ -52,7 +53,7 @@ export function useCadastroProduto() {
   const podeAvancar = (() => {
     if (rascunho.passo === 1) return Boolean(rascunho.fotoUrl);
     if (rascunho.passo === 2) return rascunho.nome.trim().length > 0;
-    return Number(rascunho.preco) > 0;
+    return converterPrecoParaNumero(rascunho.preco) > 0;
   })();
 
   return {

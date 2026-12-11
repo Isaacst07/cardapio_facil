@@ -9,7 +9,7 @@
 **Professor(a):** _______________________________
 **Data de entrega:** _______________________________
 
-**Link do protótipo funcional:** _______________________________ *(atualizar com o link do deploy pessoal na Vercel)*
+**Link do protótipo funcional:** https://cardapio-facil-xi.vercel.app
 **Link do repositório de código:** https://github.com/Isaacst07/cardapio_facil
 **Link do painel de gráficos da pesquisa:** https://claude.ai/code/artifact/8925003c-60af-4541-bd73-0b4636c2bce3
 **Link do vídeo de demonstração:** _______________________________ *(inserir após a gravação — ver roteiro em `roteiro-video.md`)*
